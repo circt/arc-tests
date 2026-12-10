@@ -10,11 +10,7 @@ class ArcilatorBoomModel : public BoomModel {
   std::unique_ptr<ValueChangeDump<BoomSystemLayout>> model_vcd;
 
 public:
-  ArcilatorBoomModel()
-#ifdef ARC_USE_COMPILED_RUNTIME_LIB
-    : model(BoomSystem("debug"))
-#endif
-  { name = "arcs"; }
+  ArcilatorBoomModel() : model(BoomSystem("debug")) { name = "arcs"; }
 
   void vcd_start(const char *outputFile) override {
     vcd_stream.open(outputFile);
