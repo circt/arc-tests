@@ -11,10 +11,7 @@ class ArcilatorSnitchModel : public SnitchModel {
   bool is_first_vcd_dump = true;
 
 public:
-  ArcilatorSnitchModel()
-#ifdef ARC_USE_COMPILED_RUNTIME_LIB
-      : model(snitch_th("debug"))
-#endif
+  ArcilatorSnitchModel() : model(snitch_th("debug"))
   {
     name = "arcs";
   }

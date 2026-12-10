@@ -10,11 +10,7 @@ class ArcilatorRocketModel : public RocketModel {
   std::unique_ptr<ValueChangeDump<RocketSystemLayout>> model_vcd;
 
 public:
-  ArcilatorRocketModel()
-#ifdef ARC_USE_COMPILED_RUNTIME_LIB
-    : model(RocketSystem("debug"))
-#endif
-    { name = "arcs"; }
+  ArcilatorRocketModel() : model(RocketSystem("debug")) { name = "arcs"; }
 
   void vcd_start(const char *outputFile) override {
     vcd_stream.open(outputFile);
